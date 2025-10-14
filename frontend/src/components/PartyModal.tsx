@@ -102,15 +102,13 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
         <div className="sticky top-0 bg-white/95 backdrop-blur-lg border-b border-gray-200/50 p-8 rounded-t-3xl z-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="relative mr-6">
+              <div className="mr-6">
                 <PartyLogo
                   name={party.name}
                   color={party.color}
                   logoUrl={party.logo_url}
                   size="md"
                 />
-                <div className="absolute -inset-1 opacity-50 blur-sm rounded-2xl"
-                     style={{ backgroundColor: party.color }}></div>
               </div>
               <div>
                 <h2 className="text-4xl font-bold text-gray-800 mb-2">

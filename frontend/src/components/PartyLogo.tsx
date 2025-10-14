@@ -42,16 +42,17 @@ export const PartyLogo = ({ name, color, logoUrl, size = 'md', className = '' }:
 
   return (
     <div className={`relative ${sizeClasses[size]} ${className}`}>
-      {/* Background colored square (always visible) */}
-      <div
-        className={`absolute inset-0 ${roundingClasses[size]} flex items-center justify-center text-white font-bold shadow-sm transition-opacity duration-200`}
-        style={{
-          backgroundColor: color,
-          opacity: imageLoaded && !imageError ? 0 : 1
-        }}
-      >
-        {initials}
-      </div>
+      {/* Background colored square (only show when image fails or is loading) */}
+      {(!imageLoaded || imageError) && (
+        <div
+          className={`absolute inset-0 ${roundingClasses[size]} flex items-center justify-center text-white font-bold shadow-sm`}
+          style={{
+            backgroundColor: color
+          }}
+        >
+          {initials}
+        </div>
+      )}
 
       {/* Logo image (loaded on top if available) */}
       {!imageError && (
