@@ -26,6 +26,7 @@ function App() {
   const [selectedParty, setSelectedParty] = useState<Party | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [partyOrder, setPartyOrder] = useState<number[]>([])
 
   const shuffleArray = <T,>(array: T[]): T[] => {
     const shuffled = [...array]
@@ -44,13 +45,25 @@ function App() {
         throw new Error('Failed to fetch parties')
       }
       const data = await response.json()
-      setParties(shuffleArray(data))
+
+      // If we don't have an order yet (first load), shuffle and save the order
+      if (partyOrder.length === 0) {
+        const shuffled = shuffleArray(data as Party[])
+        setParties(shuffled)
+        setPartyOrder(shuffled.map((party) => party.id))
+      } else {
+        // Reorder the new data to match the saved order
+        const orderedData = partyOrder
+          .map(id => (data as Party[]).find((party) => party.id === id))
+          .filter((party): party is Party => party !== undefined)
+        setParties(orderedData)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unknown error')
     } finally {
       setLoading(false)
     }
-  }, [language])
+  }, [language, partyOrder])
 
   useEffect(() => {
     fetchParties()

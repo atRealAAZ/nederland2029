@@ -76,7 +76,7 @@ export const translations = {
 
     // Party Modal
     modalSubtitle: 'Dutch political party',
-    modalCurrentVision: 'How they see the Netherlands now',
+    modalCurrentVision: 'How they see the Netherlands',
     modalFutureVision: 'Their vision for the Netherlands',
     modalKeyPolicies: 'Key Policies',
     modalMoreInfo: 'More information on their official website',
