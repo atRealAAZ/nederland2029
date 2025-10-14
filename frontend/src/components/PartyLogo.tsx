@@ -60,8 +60,7 @@ export const PartyLogo = ({ name, color, logoUrl, size = 'md', className = '' }:
           alt={`${name} logo`}
           className={`absolute inset-0 w-full h-full object-contain p-2 ${roundingClasses[size]} transition-opacity duration-200`}
           style={{
-            opacity: imageLoaded ? 1 : 0,
-            backgroundColor: imageLoaded ? 'white' : 'transparent'
+            opacity: imageLoaded ? 1 : 0
           }}
           onLoad={handleImageLoad}
           onError={handleImageError}

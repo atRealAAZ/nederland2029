@@ -1,4 +1,11 @@
+import { LanguageSelector } from './LanguageSelector'
+import { useLanguage } from '../context/LanguageContext'
+import { useTranslations } from '../translations'
+
 export const Header = () => {
+  const { language } = useLanguage()
+  const t = useTranslations(language)
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
     if (element) {
@@ -14,9 +21,9 @@ export const Header = () => {
       <div className="container mx-auto px-6 py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <img 
-              src="/NL25.png" 
-              alt="Nederland 2025 Logo" 
+            <img
+              src="/NL25.png"
+              alt="Nederland 2025 Logo"
               className="w-12 h-12 rounded-xl shadow-md"
             />
             <div>
@@ -24,24 +31,25 @@ export const Header = () => {
                 Nederland 2025
               </h1>
               <p className="text-gray-600 text-sm">
-                Jouw gids voor de Tweede Kamerverkiezingen
+                {t.headerSubtitle}
               </p>
             </div>
           </div>
-          
+
           <div className="hidden md:flex items-center space-x-6">
+            <LanguageSelector />
             <nav className="flex space-x-6">
-              <button 
+              <button
                 onClick={() => scrollToSection('partijen')}
                 className="text-gray-600 hover:text-anthropic-orange font-medium transition-colors duration-200"
               >
-                Partijen
+                {t.navParties}
               </button>
-              <button 
+              <button
                 onClick={() => scrollToSection('over')}
                 className="text-gray-600 hover:text-anthropic-orange font-medium transition-colors duration-200"
               >
-                Over
+                {t.navAbout}
               </button>
             </nav>
           </div>

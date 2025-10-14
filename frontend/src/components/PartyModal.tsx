@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { PartyLogo } from './PartyLogo'
+import { useLanguage } from '../context/LanguageContext'
+import { useTranslations } from '../translations'
 
 // Helper function to format long text into readable paragraphs
 const formatVisionText = (text: string): string[] => {
@@ -66,6 +68,9 @@ interface PartyModalProps {
 }
 
 export const PartyModal = ({ party, onClose }: PartyModalProps) => {
+  const { language } = useLanguage()
+  const t = useTranslations(language)
+
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -113,7 +118,7 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
                 </h2>
                 <div className="flex items-center text-gray-600">
                   <div className="w-2 h-2 bg-accent-500 rounded-full mr-2"></div>
-                  Nederlandse politieke partij
+                  {t.modalSubtitle}
                 </div>
               </div>
             </div>
@@ -139,7 +144,7 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
               <div className="flex items-center mb-4">
                 <div className="w-3 h-3 bg-accent-400 rounded-full mr-3"></div>
                 <h3 className="text-2xl font-bold text-gray-800">
-                  Hoe zij Nederland nu zien
+                  {t.modalCurrentVision}
                 </h3>
               </div>
               <div className="bg-gray-50/80 backdrop-blur-sm rounded-2xl p-6 border border-gray-100">
@@ -157,7 +162,7 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
               <div className="flex items-center mb-4">
                 <div className="w-3 h-3 bg-accent-500 rounded-full mr-3"></div>
                 <h3 className="text-2xl font-bold text-gray-800">
-                  Hun visie voor Nederland
+                  {t.modalFutureVision}
                 </h3>
               </div>
               <div className="bg-accent-50/80 backdrop-blur-sm rounded-2xl p-6 border border-accent-100">
@@ -176,7 +181,7 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
             <div className="flex items-center mb-6">
               <div className="w-3 h-3 bg-accent-600 rounded-full mr-3"></div>
               <h3 className="text-2xl font-bold text-gray-800">
-                Kernstandpunten
+                {t.modalKeyPolicies}
               </h3>
             </div>
             <div className="grid gap-4">
@@ -201,14 +206,14 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
           
           <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-200 space-y-4 md:space-y-0">
             <div className="text-gray-600 font-medium">
-              Meer informatie op hun officiële website
+              {t.modalMoreInfo}
             </div>
             <div className="flex space-x-4">
               <button
                 onClick={onClose}
                 className="btn-secondary"
               >
-                Sluiten
+                {t.modalClose}
               </button>
               <a
                 href={party.website_url}
@@ -216,11 +221,11 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
                 rel="noopener noreferrer"
                 className="btn-primary inline-flex items-center"
               >
-                Bezoek website
-                <svg 
-                  className="w-4 h-4 ml-2" 
-                  fill="none" 
-                  stroke="currentColor" 
+                {t.modalVisitWebsite}
+                <svg
+                  className="w-4 h-4 ml-2"
+                  fill="none"
+                  stroke="currentColor"
                   viewBox="0 0 24 24"
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

@@ -298,7 +298,7 @@ async def health_check() -> dict[str, str]:
     return {"status": "healthy"}
 
 
-def load_party_data_from_database(party_name: str) -> dict | None:
+def load_party_data_from_database(party_name: str, language: str = "nl") -> dict | None:
     """Load party data from database JSON file if it exists."""
     # Map party names to their JSON file names
     party_file_mapping = {
@@ -318,10 +318,15 @@ def load_party_data_from_database(party_name: str) -> dict | None:
         "Volt": "volt",
         "JA21": "ja21"
     }
-    
-    database_dir = os.path.join(os.path.dirname(__file__), "database")
+
+    database_dir = os.path.join(os.path.dirname(__file__), "database", language)
     file_name = party_file_mapping.get(party_name, party_name.lower())
-    file_path = os.path.join(database_dir, f"{file_name}_summary.json")
+
+    # Add language suffix for English files
+    if language == "en":
+        file_path = os.path.join(database_dir, f"{file_name}_summary_en.json")
+    else:
+        file_path = os.path.join(database_dir, f"{file_name}_summary.json")
     
     if os.path.exists(file_path):
         try:
@@ -349,10 +354,10 @@ def load_party_data_from_database(party_name: str) -> dict | None:
     return None
 
 
-def get_party_with_database_fallback(hardcoded_party: Party) -> Party:
+def get_party_with_database_fallback(hardcoded_party: Party, language: str = "nl") -> Party:
     """Get party data from database file, fallback to hardcoded data."""
-    database_data = load_party_data_from_database(hardcoded_party.name)
-    
+    database_data = load_party_data_from_database(hardcoded_party.name, language)
+
     if database_data:
         # Update party with database data while keeping other fields
         return Party(
@@ -365,22 +370,22 @@ def get_party_with_database_fallback(hardcoded_party: Party) -> Party:
             key_policies=database_data.get("key_policies", hardcoded_party.key_policies),
             website_url=hardcoded_party.website_url
         )
-    
+
     return hardcoded_party
 
 
 @app.get("/api/parties", response_model=List[Party])
-async def get_parties() -> List[Party]:
+async def get_parties(language: str = "nl") -> List[Party]:
     """Get all parties with database data when available, fallback to hardcoded data."""
-    return [get_party_with_database_fallback(party) for party in PARTIES_2025]
+    return [get_party_with_database_fallback(party, language) for party in PARTIES_2025]
 
 
 @app.get("/api/parties/{party_id}", response_model=Party)
-async def get_party(party_id: int) -> Party:
+async def get_party(party_id: int, language: str = "nl") -> Party:
     """Get specific party with database data when available, fallback to hardcoded data."""
     hardcoded_party = next((p for p in PARTIES_2025 if p.id == party_id), None)
     if hardcoded_party is None:
         from fastapi import HTTPException
         raise HTTPException(status_code=404, detail="Party not found")
-    
-    return get_party_with_database_fallback(hardcoded_party)
+
+    return get_party_with_database_fallback(hardcoded_party, language)

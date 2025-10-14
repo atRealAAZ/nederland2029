@@ -2,11 +2,13 @@ import { useState, useEffect, useCallback } from 'react'
 import { PartyCard } from './components/PartyCard'
 import { Header } from './components/Header'
 import { PartyModal } from './components/PartyModal'
+import { useLanguage } from './context/LanguageContext'
+import { useTranslations } from './translations'
 
 const BACKEND_URL = 'http://localhost:8000'
 // const BACKEND_URL = 'https://api.nederland2025.app'
 
-interface Party { 
+interface Party {
   id: number
   name: string
   color: string
@@ -18,6 +20,8 @@ interface Party {
 }
 
 function App() {
+  const { language } = useLanguage()
+  const t = useTranslations(language)
   const [parties, setParties] = useState<Party[]>([])
   const [selectedParty, setSelectedParty] = useState<Party | null>(null)
   const [loading, setLoading] = useState(true)
@@ -33,8 +37,9 @@ function App() {
   }
 
   const fetchParties = useCallback(async () => {
+    setLoading(true)
     try {
-      const response = await fetch(`${BACKEND_URL}/api/parties`)
+      const response = await fetch(`${BACKEND_URL}/api/parties?language=${language}`)
       if (!response.ok) {
         throw new Error('Failed to fetch parties')
       }
@@ -45,7 +50,7 @@ function App() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [language])
 
   useEffect(() => {
     fetchParties()
@@ -67,10 +72,10 @@ function App() {
             <span className="text-white font-bold text-lg">NL</span>
           </div>
           <div className="text-2xl font-semibold text-gray-700 mb-2">
-            Laden van partijen...
+            {t.loadingTitle}
           </div>
           <div className="text-gray-500">
-            Een moment geduld terwijl we de partijinformatie ophalen
+            {t.loadingSubtitle}
           </div>
         </div>
       </div>
@@ -87,14 +92,14 @@ function App() {
             </svg>
           </div>
           <div className="text-2xl font-bold text-gray-800 mb-4">
-            Er is een fout opgetreden
+            {t.errorTitle}
           </div>
           <div className="text-gray-600 mb-8 leading-relaxed">{error}</div>
-          <button 
+          <button
             onClick={fetchParties}
             className="btn-primary"
           >
-            Opnieuw proberen
+            {t.errorRetry}
           </button>
         </div>
       </div>
@@ -110,32 +115,31 @@ function App() {
           <div className="inline-block mb-6">
             <div className="inline-flex items-center px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-600 shadow-sm">
               <div className="w-2 h-2 bg-anthropic-orange rounded-full mr-2"></div>
-              Tweede Kamerverkiezingen 2025
+              {t.electionBadge}
             </div>
           </div>
-          
+
           <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">
-            Ontdek de Visie van
-            <span className="block text-gradient mt-2">Politieke Partijen</span>
+            {t.mainTitle}
+            <span className="block text-gradient mt-2">{t.mainTitleHighlight}</span>
           </h2>
-          
+
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-8">
-            Elke partij heeft een unieke kijk op hoe Nederland er nu uitziet en waar we naartoe moeten. 
-            Ontdek hun verhaal en vind de partij die bij jouw visie past.
+            {t.mainDescription}
           </p>
-          
+
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500">
             <div className="flex items-center">
               <div className="w-2 h-2 bg-gray-500 rounded-full mr-2"></div>
-              Volledig anoniem
+              {t.featureAnonymous}
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-orange-500 rounded-full mr-2"></div>
-              Onafhankelijk platform
+              {t.featureIndependent}
             </div>
             <div className="flex items-center">
               <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
-              Actuele informatie
+              {t.featureCurrent}
             </div>
           </div>
         </div>
@@ -167,10 +171,10 @@ function App() {
         <div className="container mx-auto px-6 py-8">
           <div className="text-center text-gray-600">
             <p>
-              ©2025. Gemaakt door{' '}
-              <a 
-                href="https://www.linkedin.com/in/arthur-zwartsenberg-46683288/" 
-                target="_blank" 
+              ©2025. {t.footerMadeBy}{' '}
+              <a
+                href="https://www.linkedin.com/in/arthur-zwartsenberg-46683288/"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="text-anthropic-orange hover:text-orange-600 font-medium transition-colors duration-200"
               >
