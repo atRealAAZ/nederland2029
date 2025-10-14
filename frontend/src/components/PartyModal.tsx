@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { PartyLogo } from './PartyLogo'
 
 // Helper function to format long text into readable paragraphs
 const formatVisionText = (text: string): string[] => {
@@ -96,14 +97,14 @@ export const PartyModal = ({ party, onClose }: PartyModalProps) => {
         <div className="sticky top-0 bg-white/95 backdrop-blur-lg border-b border-gray-200/50 p-8 rounded-t-3xl z-10">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="relative">
-                <div 
-                  className="w-20 h-20 rounded-2xl flex items-center justify-center text-white font-bold text-2xl mr-6 shadow-lg"
-                  style={{ backgroundColor: party.color }}
-                >
-                  {party.name.substring(0, 2).toUpperCase()}
-                </div>
-                <div className="absolute -inset-1 opacity-50 blur-sm rounded-2xl" 
+              <div className="relative mr-6">
+                <PartyLogo
+                  name={party.name}
+                  color={party.color}
+                  logoUrl={party.logo_url}
+                  size="md"
+                />
+                <div className="absolute -inset-1 opacity-50 blur-sm rounded-2xl"
                      style={{ backgroundColor: party.color }}></div>
               </div>
               <div>

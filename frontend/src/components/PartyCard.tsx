@@ -1,3 +1,5 @@
+import { PartyLogo } from './PartyLogo'
+
 interface Party {
   id: number
   name: string
@@ -16,18 +18,19 @@ interface PartyCardProps {
 
 export const PartyCard = ({ party, onClick }: PartyCardProps) => {
   return (
-    <div 
+    <div
       className="party-card group"
       onClick={onClick}
     >
       <div className="p-6">
         <div className="flex items-center mb-4">
-          <div 
-            className="w-14 h-14 rounded-xl flex items-center justify-center text-white font-bold text-lg mr-4 shadow-sm"
-            style={{ backgroundColor: party.color }}
-          >
-            {party.name.substring(0, 2).toUpperCase()}
-          </div>
+          <PartyLogo
+            name={party.name}
+            color={party.color}
+            logoUrl={party.logo_url}
+            size="sm"
+            className="mr-4"
+          />
           <div className="flex-1">
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-anthropic-orange transition-colors duration-200">
               {party.name}

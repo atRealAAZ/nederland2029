@@ -3,8 +3,8 @@ import { PartyCard } from './components/PartyCard'
 import { Header } from './components/Header'
 import { PartyModal } from './components/PartyModal'
 
-// const BACKEND_URL = 'http://localhost:8000'
-const BACKEND_URL = 'https://api.nederland2025.app'
+const BACKEND_URL = 'http://localhost:8000'
+// const BACKEND_URL = 'https://api.nederland2025.app'
 
 interface Party { 
   id: number
@@ -126,15 +126,15 @@ function App() {
           
           <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500">
             <div className="flex items-center">
-              <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
+              <div className="w-2 h-2 bg-gray-500 rounded-full mr-2"></div>
               Volledig anoniem
             </div>
             <div className="flex items-center">
-              <div className="w-2 h-2 bg-blue-500 rounded-full mr-2"></div>
+              <div className="w-2 h-2 bg-orange-500 rounded-full mr-2"></div>
               Onafhankelijk platform
             </div>
             <div className="flex items-center">
-              <div className="w-2 h-2 bg-purple-500 rounded-full mr-2"></div>
+              <div className="w-2 h-2 bg-green-500 rounded-full mr-2"></div>
               Actuele informatie
             </div>
           </div>
