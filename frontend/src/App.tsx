@@ -5,8 +5,8 @@ import { PartyModal } from './components/PartyModal'
 import { useLanguage } from './context/LanguageContext'
 import { useTranslations } from './translations'
 
-const BACKEND_URL = 'http://localhost:8000'
-// const BACKEND_URL = 'https://api.nederland2025.app'
+// const BACKEND_URL = 'http://localhost:8000'
+const BACKEND_URL = 'https://api.nederland2025.app'
 
 interface Party {
   id: number
